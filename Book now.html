@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اطلب الآن</title><link rel="stylesheet" href="Book now.css">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+           
+          
+</head>
+<body>
+    
+<nav class="navbar">
+  <img src="تصميم_بدون_عنوان__5_-removebg-preview.png" alt="اللوجو">
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <ul id="navMenu">
+    <li><a href="index.html" >الرئيسية</a></li>
+    <li><a href="Product.html">المنتجات</a></li>
+    <li><a href="Book now.html"  class="active">اطلب الآن</a></li>
+  </ul>
+</nav>
+
+
+<br>
+
+
+<div class="main-content">
+    <div class="contact-container">
+        <h2> اطلب الآن</h2>
+        <form id="orderForm">
+  <input type="text" id="name" placeholder="الأسم كامل" required>
+  <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+  
+  <div id="order-products">
+    <!-- هنا المنتجات هتظهر تلقائياً -->
+  </div>
+
+  <textarea id="notes" placeholder="عنوانك و اضف ايضا اى شئ ناقص او اسال عن اى شئ" required></textarea>
+  <button type="submit">تأكيد الطلب</button>
+</form>
+
+
+        
+    </div>
+</div>
+
+<br>
+<br>
+
+<section id="contact">
+    <div class="container">
+        <div class="contact-content">
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div>
+                    <h3>العنوان</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> مصر , محافظه المنيا</p>
+                    <p><i class="fa-solid fa-phone"></i> هاتف: 01095014891</p>
+                    <p><i class="fa-regular fa-envelope"></i> omniar234@gmail.com</p>
+                </div>
+                <div>
+                    <h3>ساعات العمل</h3>
+                    <p>من 10:00 صباحًا إلى 12:00 مساءً خلال أيام الأسبوع</p>
+                </div>
+                <div>
+                    <h3>تابعنا</h3>
+                    <a href="https://www.facebook.com/share/1ATt1pUia2/" class="face"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.threads.com/@fattelah20" class="threads"><i class="fa-brands fa-threads"></i></a>
+                    <a href="https://www.instagram.com/fattelah20?igsh=MWJzanJhYTVidHNodw==" class="insta-icon"><i class="fa-brands fa-instagram"></i></a>
+                   <a href="https://www.tiktok.com/@omnia1238?_r=1&_t=ZS-93PNpiY7GPV" class="tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                   <a href="https://chat.whatsapp.com/K7IQyqDndyqHJyiEw4bEqS?mode=gi_t" class="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+
+                </div>
+            </div> <!-- contact-info -->
+
+            <!-- Logo Image instead of Form -->
+            <div class="contact-logo">
+                <img src="تصميم_بدون_عنوان__5_-removebg-preview.png" alt="Logo Fetila">
+            </div>
+
+        </div><!--contact-content-->
+    </div><!-- container -->
+</section>
+
+<footer id="footer">
+  <p>© 2026 فتيلة – جميع الحقوق محفوظة</p>
+</footer>
+
+
+<script>
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("show");
+}
+
+
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const product = document.getElementById("product").value;
+  const notes = document.getElementById("notes").value;
+
+  const message =
+`طلب جديد 🛒
+الاسم: ${name}
+رقم الهاتف: ${phone}
+المنتج: ${product}
+ملاحظات: ${notes}`;
+
+  const whatsappNumber = "201095014891"; 
+  const whatsappLink =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappLink, "_blank");
+});
+
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const productsDiv = document.getElementById("order-products");
+
+function renderCart() {
+  productsDiv.innerHTML = ""; // نفضي القائمة الأول
+
+  cart.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.style.display = "flex";
+    div.style.alignItems = "center";
+    div.style.marginBottom = "10px";
+
+    div.innerHTML = `
+  <span class="product-name">${item.name}</span>
+  <input type="number" value="1" min="1">
+  <span class="remove">❌</span>
+`;
+
+    // مسح المنتج عند الضغط على ❌
+div.querySelector(".remove").onclick = () => {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart(); // إعادة عرض المنتجات بعد المسح
+    };
+
+    productsDiv.appendChild(div);
+  });
+}
+
+// عرض المنتجات عند تحميل الصفحة
+renderCart();
+
+// ارسال الطلب للواتساب
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const notes = document.getElementById("notes").value;
+
+  let message = `طلب جديد 🛒\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمنتجات:\n`;
+
+  cart.forEach((item, index) => {
+    const quantity = productsDiv.children[index].querySelector("input").value;
+    message += `${item.name} - ${item.price} جنيه - عدد: ${quantity}\n`;
+  });
+
+  message += `ملاحظات: ${notes}`;
+
+  const whatsappNumber = "201095014891"; // رقم التاجر
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  window.open(whatsappLink, "_blank");
+});
+
+
+</script>
+</html>
+
+
+
+

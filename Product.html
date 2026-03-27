@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="product.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <title>المنتجات</title>
+</head>
+<body>   
+  <nav class="navbar">
+  <img src="تصميم_بدون_عنوان__5_-removebg-preview.png" alt="اللوجو">
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <ul id="navMenu">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="Product.html" class="active">المنتجات</a></li>
+    <li><a href="Book now.html">اطلب الآن</a></li>
+  </ul>
+</nav>
+ 
+<div class="cart-container" onclick="goToCart()">
+    <span id="cart-count">0</span>
+    <i class="fas fa-shopping-cart"></i> </div>
+
+    <div class="category-filter">
+  <button onclick="filterProducts('all')" class="active">الكل</button>
+  <button onclick="filterProducts('شموع')">الشموع</button>
+  <button onclick="filterProducts('ديكور')">الديكور</button>
+  <button onclick="filterProducts('بخور')">البخور</button>
+  <button onclick="filterProducts('مناسبات')">المناسبات</button>
+</div>
+
+
+<div class="section-title"> قسم الشموع</div> 
+<div class="gallery" data-category="شموع"></div>
+
+<div class="section-title">قسم الديكور</div>
+<div class="gallery" data-category="ديكور"></div>
+
+<div class="section-title">قسم البخور</div>
+<div class="gallery" data-category="بخور"></div>
+
+<div class="section-title">قسم المناسبات</div>
+<div class="gallery" data-category="مناسبات"></div>
+
+
+
+<script>
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("show");
+}
+</script>
+<script src="Product.js"></script>
+</body>
+</html>

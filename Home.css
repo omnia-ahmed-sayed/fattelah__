@@ -1,0 +1,427 @@
+.menu-toggle {
+  display: none;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Navbar container */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  direction: rtl;   /* 🔥 عربي */
+  padding: 15px 30px;
+  background: #3e2357;
+background: #3e2357;
+background: linear-gradient(90deg,rgba(62, 35, 87, 1) 0%, rgba(178, 125, 199, 1) 41%, rgba(222, 213, 224, 1) 100%);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo */
+.navbar img {
+  height: 50px;
+  transform: scale(1.6);
+  margin-left: 40px;   /* مسافة بينه وبين اللينكات */
+  transition: transform 0.3s;
+}
+
+.navbar img:hover {
+  transform: scale(1.1);
+}
+
+/* Nav links */
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Links */
+.navbar ul li a {
+  text-decoration: none;
+  color: rgb(104, 59, 178);
+  font-weight: bold;
+  padding: 10px 14px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+/* Hover */
+.navbar ul li a:hover {
+  background-color: rgba(199, 163, 231, 0.765);
+  color: rgb(104, 59, 178);
+}
+
+/* Active page */
+.navbar ul li a.active {
+  background-color: rgba(199, 163, 231, 0.765);
+  color: rgb(104, 59, 178);
+}
+
+@media (max-width: 768px) {
+
+  /* الناف بار */
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 8px 15px;      /* قللنا السمك */
+    min-height: 60px;       /* ارتفاع شيك */
+    box-sizing: border-box;
+
+    background: linear-gradient(
+      90deg,
+      rgba(62, 35, 87, 1) 0%,
+      rgba(178, 125, 199, 1) 41%,
+      rgba(222, 213, 224, 1) 100%
+    );
+  }
+
+  /* زرار المنيو */
+  .menu-toggle {
+    display: block;
+    font-size: 26px;     /* متوازن */
+    line-height: 1;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* اللوجو */
+  .navbar img {
+    width: 140px;        /* لسه كبير */
+    max-height: 60px;    /* يقلل ارتفاع الناف */
+    height: auto;
+    margin: 0;
+    transform: translateX(-10px);
+
+  }
+
+  /* المنيو */
+  .navbar ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 0;
+
+    background: linear-gradient(
+      90deg,
+      rgba(62, 35, 87, 1) 0%,
+      rgba(178, 125, 199, 1) 41%,
+      rgba(222, 213, 224, 1) 100%
+    );
+  }
+
+  .navbar ul.show {
+    display: flex;
+  }
+
+  .navbar ul li a {
+    padding: 12px;
+    font-size: 18px;
+    color: rgb(104, 59, 178);
+  }
+
+  .navbar ul li a:hover,
+  .navbar ul li a.active {
+    background-color: rgba(199, 163, 231, 0.765);
+    color: rgb(104, 59, 178);
+  }
+}
+
+
+  /* Hero Section */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 500px; /* ممكن تغييره حسب الصورة */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* الكلام يبقى من اليمين */
+  direction: rtl;
+
+  background-repeat: no-repeat; /* تمنع تكرار الصورة */
+  transition: background-image 0.5s ease-in-out; /* حركة ناعمة لما الصورة تتغير */
+}
+
+
+/* Overlay لإظلام الصورة شويه لو محتاجة */
+.hero-overlay {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.35); /* ممكن تغيريه */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 50px;
+}
+
+/* الكلام داخل الهيرو */
+.hero-text h1 {
+  font-size: 48px;
+  font-weight: bold;
+  color: white; /* اللون تختاريه */
+  margin: 0 0 20px 0;
+}
+
+.hero-text p {
+  font-size: 20px;
+  color: white; /* اللون تختاريه */
+  margin: 5px 0;
+}
+
+/* زرار التسوق */
+.btn-shop {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  color: white; /* ممكن تغيري حسب اللون اللي تحبيه */
+  background: linear-gradient(90deg, rgba(62, 35, 87, 0.84) 0%, rgba(178, 125, 199, 0.95) 41%, rgba(222, 213, 224, 0.82) 100%);
+  border-radius: 50px; /* الشكل البيضاوي */
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-shop:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, rgba(222, 213, 224, 0.82) 0%, rgba(178, 125, 199, 0.95) 41%, rgba(62, 35, 87, 0.84) 100%);
+}
+
+/* Responsive للهيرو على الموبايل */
+@media (max-width: 768px) {
+  .hero {
+    height: 400px;
+  }
+
+  .hero-overlay {
+    padding: 0 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  .btn-shop {
+    padding: 12px 25px;
+    font-size: 18px;
+  }
+}
+
+
+
+/* Vision & Mission Section */
+.vision-mission {
+  background: linear-gradient(90deg, rgba(222, 213, 224, 0.3) 0%, rgba(178, 125, 199, 0.2) 100%);
+  padding: 60px 20px;
+  direction: rtl;
+}
+
+.vision-mission .container {
+  display: flex;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap; /* عشان يبقى responsive */
+}
+
+.vision-mission .card {
+  flex: 1;
+  min-width: 280px; /* صغير على الموبايل */
+  background: white;
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: right;
+  transition: transform 0.3s;
+}
+
+.vision-mission .card:hover {
+  transform: translateY(-10px);
+}
+
+.vision-mission h2 {
+  font-size: 28px;
+  color: rgb(104, 59, 178);
+  margin-bottom: 15px;
+}
+
+.vision-mission p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .vision-mission .container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .vision-mission .card {
+    padding: 25px 15px;
+  }
+
+  .vision-mission h2 {
+    font-size: 24px;
+  }
+
+  .vision-mission p {
+    font-size: 16px;
+  }
+}
+
+
+
+/* ===== Contact Section ===== */
+#contact {
+    padding: 80px 0;
+    background-color: #f9f9f9;
+    font-family: 'Arial', sans-serif;
+    direction: rtl; /* الكلام كله عربي */
+}
+
+#contact .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.contact-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: space-between;
+}
+
+/* Contact Info */
+.contact-info {
+    flex: 1 1 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.contact-info div h3 {
+    font-size: 18px;
+   color: rgb(104, 59, 178);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.contact-info div p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.contact-info div p i {
+    color: #926be1;
+    margin-left: 10px; /* بدل margin-right عشان RTL */
+}
+
+.contact-info div a {
+    display: inline-block;
+    margin-left: 10px; /* بدل margin-right */
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+.face{
+    color: #1877f2;
+}
+.threads{
+    color: #333;
+}
+.tiktok{
+    color: #222;
+}
+.WhatsApp{
+    color: green;
+}
+
+.insta-icon {
+  font-size: 22px; /* غيري الحجم براحتك */
+  background: radial-gradient(circle at 30% 107%,
+    #fdf497 0%,
+    #fdf497 5%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285AEB 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+
+
+
+
+
+
+
+/* Contact Logo instead of Form */
+.contact-logo {
+    flex: 1 1 50%;
+    display: flex;
+    justify-content: flex-start; /* على الشمال */
+    align-items: center;
+}
+
+.contact-logo img {
+    width: 100%;
+    max-width: 400px; /* تحكمي حجم اللوجو */
+    border-radius: 10px;
+}
+
+/* ===== Footer ===== */
+#footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+#footer a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+#footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+    .contact-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .contact-logo {
+        justify-content: center;
+    }
+    .contact-logo img {
+        max-width: 80%;
+    }
+}

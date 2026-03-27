@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Home.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <title>الرئيسية</title>
+</head>
+<body>   
+  <nav class="navbar">
+  <img src="تصميم_بدون_عنوان__5_-removebg-preview.png" alt="اللوجو">
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <ul id="navMenu">
+    <li><a href="index.html" class="active">الرئيسية</a></li>
+    <li><a href="Product.html">المنتجات</a></li>
+    <li><a href="Book now.html">اطلب الآن</a></li>
+  </ul>
+</nav>
+ 
+
+<!-- Hero Section -->
+
+
+<section class="hero" id="hero-bg"> <div class="hero-overlay">
+    <div class="hero-text">
+      <h1 id="hero-title">أهلا بكم فى فتيلة...</h1> <p id="hero-desc1"> حيث تتحول الشموع إلى لحظات ساحرة </p> <p id="hero-desc2">نؤمن أن الجمال الحقيقي يجب أن يكون في متناول الجميع ...</p>
+      <p id="hero-desc3">امنحوا بيوتكم دفئًا مع كل شعلة تضئها فتيلة</p>
+      <a href="Product.html" class="btn-shop" id="hero-btn">تسوق الآن</a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Vision & Mission Section -->
+<section class="vision-mission">
+  <div class="container">
+    <div class="card">
+      <h2>رؤيتنا</h2>
+<p>نطمح في فَتِيلة أن تكون قطعنا جزءًا من كل بيت،
+قطع بسيطة ودافئة ومختلفة تضيف لمسة جمال وبهجة للحياة اليومية،
+وتخلق لحظات لطيفة تدوم،
+مع الحفاظ دائمًا على أسعار مناسبة تتيح للجميع الاستمتاع بالجمال بدون مبالغة</p>    </div>
+    <div class="card">
+      <h2>رسالتنا</h2>
+<p>في فَتِيلة نصنع منتجات تجمع بين الذوق البسيط، والروح الدافئة، والجودة العملية.
+نؤمن أن الجمال الحقيقي يجب أن يكون في متناول الجميع،
+لذلك نحرص على تقديم قطع أنيقة، مبهجة، وسهلة الاستخدام،
+تُشعِر كل بيت بالراحة، وتُضيف لمسة حب وتفاصيل تُحسب للزمن،   فَتِيلة
+نؤمن أن البيت ليس مكانًا،
+بل إحساس. <br> تفاصيل تُعاش… لا تُستبدل.
+شموع صنعت بشغف🤍</p>    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+    <div class="container">
+        <div class="contact-content">
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div>
+                    <h3>العنوان</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> مصر , محافظه المنيا</p>
+                    <p><i class="fa-solid fa-phone"></i> هاتف: 01095014891</p>
+                    <p><i class="fa-regular fa-envelope"></i> omniar234@gmail.com</p>
+                </div>
+                <div>
+                    <h3>ساعات العمل</h3>
+                    <p>من 10:00 صباحًا إلى 12:00 مساءً خلال أيام الأسبوع</p>
+                </div>
+                <div>
+                    <h3>تابعنا</h3>
+                    <a href="https://www.facebook.com/share/1ATt1pUia2/" class="face"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.threads.com/@fattelah20" class="threads"><i class="fa-brands fa-threads"></i></a>
+                    <a href="https://www.instagram.com/fattelah20?igsh=MWJzanJhYTVidHNodw==" class="insta-icon"><i class="fa-brands fa-instagram"></i></a>
+                   <a href="https://www.tiktok.com/@omnia1238?_r=1&_t=ZS-93PNpiY7GPV" class="tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                   <a href="https://chat.whatsapp.com/K7IQyqDndyqHJyiEw4bEqS?mode=gi_t" class="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+
+                </div>
+            </div> <!-- contact-info -->
+
+            <!-- Logo Image instead of Form -->
+            <div class="contact-logo">
+                <img src="تصميم_بدون_عنوان__5_-removebg-preview.png" alt="Logo Fetila">
+            </div>
+
+        </div><!--contact-content-->
+    </div><!-- container -->
+</section>
+
+<footer id="footer">
+  <p>© 2026 فتيلة – جميع الحقوق محفوظة</p>
+</footer>
+
+
+<script>
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("show");
+}
+
+
+const scriptUrl = "https://script.google.com/macros/s/AKfycby39RChcyNLoAUyLZjm0FoJfkwQAeBLHPuysgjl8_HKFb8Q-tkOn2ZJd5nQo6JLBB1o/exec"; 
+
+
+fetch(scriptUrl)
+  .then(res => res.json())
+  .then(data => {
+    console.log("الرابط الواصل من الشيت هو:", data.imageUrl); // شوفي الرابط ده في الـ Console
+
+    const heroBg = document.getElementById("hero-bg");
+
+    if (data.imageUrl) {
+      // حذف الصورة القديمة ووضع الجديدة مع الإظلام (Overlay)
+      heroBg.style.backgroundImage = "none"; // مسح القديم
+      setTimeout(() => {
+         heroBg.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('${data.imageUrl}')`;
+      }, 100);
+    }
+
+    if (data.title) document.getElementById("hero-title").innerText = data.title;
+    if (data.subtitle) document.getElementById("hero-desc1").innerText = data.subtitle;
+    if (data.buttonText) document.getElementById("hero-btn").innerText = data.buttonText;
+  })
+  .catch(err => console.error("Error fetching hero data:", err));
+</script>
+</body>
+</html>
